@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pittie Clothing Co. · Concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;700&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FFFFFF;--ink:#13294B;--rasp:#D81E5B;--turq:#44E5E7;--ice:#EEF7FB;--bg:var(--ice);--fg:var(--ink);--serif:"Roboto Slab",Georgia,serif;--sans:"Montserrat",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{background:var(--cream);color:var(--ink);font:15px/1.5 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}img{display:block;max-width:100%}
+.ann{position:fixed;top:0;left:0;right:0;z-index:51;height:34px;background:var(--rasp);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700;text-align:center;padding:0 10px}
+.nav{position:fixed;top:34px;left:0;right:0;z-index:50;height:64px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 28px;background:#fff;border-bottom:1px solid rgba(19,41,75,.1);color:#000}
+.nav .logo img{height:38px;width:auto}
+.nav nav{display:flex;gap:20px;font-size:13px;white-space:nowrap}
+.nav .r{justify-self:end;display:flex;gap:18px;align-items:center;font-size:13px}
+.pill{display:inline-flex;align-items:center;height:38px;padding:0 18px;background:var(--turq);color:var(--ink);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);background:var(--ice);color:var(--ink);text-align:center;font-size:14px;font-weight:500}.trust div{padding:18px 10px}
+.seq{position:relative;height:700vh}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden;background:var(--bg);color:var(--fg);transition:background .7s ease,color .5s ease}
+.ring{position:absolute;left:50%;top:57%;width:min(62vh,46vw);aspect-ratio:1;border-radius:50%;border:1px solid currentColor;opacity:.25;transform:translate(-50%,-50%)}
+.shadow{position:absolute;left:50%;bottom:7vh;width:min(46vh,40vw);height:5vh;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.35),transparent);transform:translateX(-50%)}
+.dog{position:absolute;left:50%;bottom:8vh;height:70vh;transform:translateX(-50%);aspect-ratio:670/782}
+.dog img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transform:scale(.97);transition:opacity .55s ease,transform .7s cubic-bezier(.2,1.4,.4,1)}
+.dog img.on{opacity:1;transform:none}
+.tx{position:absolute;left:5vw;top:55%;width:min(30vw,440px);transform:translateY(-40%);opacity:0;pointer-events:none;transition:opacity .35s ease,transform .6s ease}
+.tx.on{opacity:1;transform:translateY(-50%);pointer-events:auto;transition-delay:.2s}
+.tx .eb{font-family:var(--sans);font-style:italic;font-weight:500;font-size:16px;opacity:.85}
+.tx h2{font-family:var(--serif);font-weight:700;font-size:clamp(44px,5vw,84px);line-height:1;letter-spacing:-.01em;margin:10px 0 18px}
+.tx p{max-width:30ch;opacity:.8;margin-bottom:22px}
+.btn{display:inline-flex;align-items:center;height:46px;padding:0 24px;background:var(--turq);color:var(--ink);font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;box-shadow:0 0 0 0 transparent}.stage[data-turq] .btn{background:var(--ink);color:#fff}
+.side{position:absolute;right:5vw;top:55%;width:min(22vw,280px);transform:translateY(-30%);opacity:0;transition:opacity .35s,transform .6s}
+.side.on{opacity:1;transform:translateY(-50%);transition-delay:.3s}
+.side .k{font-style:italic;font-weight:500;font-size:14px;opacity:.85}
+.side .n{font-family:var(--serif);font-weight:700;font-size:30px;line-height:1.1;margin:6px 0 10px}
+.side .p{font-size:13px;opacity:.8}.side .p b{font-size:22px;font-family:var(--serif);font-weight:700;opacity:1}
+.side hr{border:0;border-top:1px solid currentColor;opacity:.25;margin:14px 0}
+.dots{position:absolute;right:28px;top:50%;transform:translateY(-50%);display:grid;gap:12px}
+.dots i{width:7px;height:7px;border-radius:50%;border:1px solid currentColor;opacity:.5;transition:all .3s}.dots i.on{background:currentColor;opacity:1;transform:scale(1.3)}
+.fl{position:absolute;inset:0;pointer-events:none}
+.fl span{position:absolute;font-size:var(--s,40px);line-height:1;will-change:transform,opacity;opacity:0}
+.fl svg{width:1em;height:1em;display:block}
+.steps{position:absolute;left:5vw;bottom:5vh;display:flex;gap:22px;font-size:11px;opacity:.7;letter-spacing:.04em}
+.steps b{font-weight:500;opacity:.6}.steps b.on{opacity:1;text-decoration:underline;text-underline-offset:5px}
+.thumbs{display:flex;gap:8px;margin-top:6px}.thumbs button{width:52px;height:60px;border:1px solid rgba(19,41,75,.2);border-radius:0;overflow:hidden;background:#fff}.thumbs button.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}.thumbs img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.rail{padding:90px 5vw 90px;background:#fff}
+.rail h3{font-family:var(--serif);font-weight:700;color:var(--rasp);font-size:clamp(32px,3.6vw,54px);line-height:1.05;margin-bottom:34px;text-align:center}
+.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.card{border-radius:0;overflow:hidden;padding:18px 18px 0;color:#fff;display:flex;flex-direction:column;min-height:380px;transition:transform .4s}
+.card:hover{transform:translateY(-8px)}
+.card .n{font-family:var(--serif);font-weight:700;font-size:22px;line-height:1.1}.card .p{font-size:12px;opacity:.85;margin-top:6px}
+.card img{margin-top:auto;width:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 12%}
+.card.lt{color:var(--ink)}
+footer{background:var(--ink);color:#fff;padding:60px 5vw 30px}
+footer h4{font-family:var(--serif);font-weight:700;font-size:clamp(30px,3.6vw,54px);line-height:1.05;max-width:18ch}
+footer p{opacity:.65;font-size:12px;margin-top:40px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:800px){
+ .nav{padding:0 14px;grid-template-columns:auto 1fr}.nav nav,.nav .r a:not(.pill){display:none}.nav .logo img{height:30px}.ann{font-size:10px}.trust{grid-template-columns:1fr;font-size:13px}.trust div{padding:10px}
+ .dog{height:50vh;bottom:6vh}.ring{top:66%;width:44vh}.shadow{bottom:5vh}
+ .tx{left:20px;right:20px;width:auto;top:112px;transform:translateY(20px)}.tx.on{transform:none}.tx h2{font-size:clamp(44px,13vw,64px);margin:6px 0 10px}.tx p{margin-bottom:12px;font-size:14px}
+ .side{display:none}.steps{display:none}.dots{right:12px}
+ .cards{grid-template-columns:1fr 1fr}.card{min-height:280px}.rail{padding:70px 16px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="ann">Buy 2 Christmas items, get the 3rd FREE with code: BUY2GET1XMAS →</div>
+<header class="nav"><nav><a>Christmas &amp; Hanukkah</a><a>NEW</a><a>For the Pup</a><a>Matching Family PJs</a><a>Shop by Print</a><a>Deals</a></nav><a class="logo" href="#"><img src="img/logo.png" alt="Pittie Clothing Co."></a><div class="r"><a>Size Charts</a><a class="pill" href="https://pittieclothing.com/" target="_blank" rel="noopener">Shop now</a></div></header>
+
+<section class="seq" id="seq"><div class="stage" id="stage">
+  <div class="ring"></div><div class="fl" id="fl"></div><div class="shadow"></div>
+  <div class="dog" id="dog"></div>
+  <div id="txs"></div><div id="sides"></div>
+  <div class="dots" id="dots"></div><div class="steps" id="steps"></div>
+</div></section>
+
+<section class="trust"><div>Woman-Owned Brand</div><div>US-Based Brand</div><div>Serving Shelters</div></section>
+<section class="rail"><h3>Pick a piece.<br>Or all five.</h3><div class="cards" id="cards"></div></section>
+<footer><h4>Clothing that starts good conversations about the breed.</h4><p><span>Concept for Pittie Clothing Co. · scroll-driven storefront idea</span><span>Dog and outfits are AI-generated mock-ups · "from" prices taken from pittieclothing.com deals</span></p></footer>
+
+<script>
+{
+const IMG='https://zevrvzqgkxzqacvjuucy.supabase.co/storage/v1/object/public/pp-assets/pittie/';
+const SHOP='https://pittieclothing.com/';
+const S=[
+ {bg:'#EEF7FB',fg:'#13294B',img:0,eb:'Built for bully breeds.',h:'Starts with<br>the pup.',p:'One happy pittie. Five ways to dress him. Scroll to get him ready.',cta:'Dress him up',lab:'The pup'},
+ {bg:'#13294B',fg:'#FFFFFF',img:1,eb:'First on',h:'Collar<br>on.',p:'Wide, soft and loud. Made for thick necks and big personalities.',cta:'Shop collars',lab:'Collar',k:'The collar',n:'Heart Tattoo Collar',pr:'$15.99',ic:'heart',c:'#FF6FA3'},
+ {bg:'#44E5E7',fg:'#13294B',tq:1,img:2,eb:'Then the flair',h:'Bandana<br>up top.',p:'Ties in seconds. Turns every walk into an entrance.',cta:'Shop bandanas',lab:'Bandana',k:'The bandana',n:'Daisy Bandana',pr:'$7.99',ic:'daisy',c:'#FFFFFF'},
+ {bg:'#D81E5B',fg:'#FFFFFF',img:3,eb:'Then the flex',h:'Muscle<br>tee.',p:'Cut for broad chests. Sleeveless, stretchy and built to show off.',cta:'Shop muscle tees',lab:'Muscle tee',k:'The muscle tee',n:'Love Struck Tee',pr:'$22.99',ic:'bolt',c:'#44E5E7'},
+ {bg:'#7CC8EE',fg:'#13294B',tq:1,img:4,eb:'For the snuggle',h:'Pajama<br>party.',p:'Four-legged PJs for cold nights. Matching sets for the whole family.',cta:'Shop pajamas',lab:'Pajamas',k:'The pajamas',n:'Candy Cane PJs',pr:'$24.99',ic:'star',c:'#FFFFFF'},
+ {bg:'#13294B',fg:'#FFFFFF',img:5,eb:'Last, the twirl',h:'Tutu<br>finish.',p:'Fluffy, ridiculous and completely necessary.',cta:'Shop tutus',lab:'Tutu',k:'The tutu',n:'Pink Tulle Tutu',pr:'$24.99',ic:'spark',c:'#FF9CC4'},
+ {bg:'#FFFFFF',fg:'#13294B',img:3,eb:'Finished by you.',h:'Dressed<br>to wag.',p:'Pick his look. Ships in 3 to 5 days, 30-day returns.',cta:'Shop the full wardrobe',lab:'Full look',fin:1}
+];
+const IC={heart:'<path d="M12 21s-8-5.2-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.800-8 11-8 11z"/>',daisy:'<g><circle cx="12" cy="5" r="3.2"/><circle cx="12" cy="19" r="3.2"/><circle cx="5" cy="12" r="3.200"/><circle cx="19" cy="12" r="3.2"/><circle cx="7" cy="7" r="3"/><circle cx="17" cy="17" r="3"/><circle cx="17" cy="7" r="3"/><circle cx="7" cy="17" r="3"/><circle cx="12" cy="12" r="3" fill="#F2B705"/></g>',bolt:'<path d="M13 2 4 14h6l-1 8 9-12h-6z"/>',star:'<path d="m12 2 2.9 6.300 6.900.800-5.100 4.700 1.400 6.800L12 17.200 5.900 20.600l1.400-6.800L2.200 9.100l6.900-.8z"/>',spark:'<path d="M12 1c1 6 4 9 11 11-7 2-10 5-11 11-1-6-4-9-11-11 7-2 10-5 11-11z"/>'};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const stage=$('#stage'),seq=$('#seq');
+$('#dog').innerHTML=[0,1,2,3,4,5].map(i=>`<img src="${IMG+i}.webp" alt="" data-i="${i}">`).join('');
+$('#txs').innerHTML=S.map((s,i)=>`<div class="tx" data-i="${i}"><span class="eb">${s.eb}</span><h2>${s.h}</h2><p>${s.p}</p><a class="btn" href="${SHOP}" target="_blank" rel="noopener">${s.cta}</a>${s.fin?`<div class="thumbs" id="thumbs" style="margin-top:20px">${[1,2,3,4,5].map(k=>`<button data-k="${k}" aria-label="${S[k].lab}"><img src="${IMG+k}.webp" alt=""></button>`).join('')}</div>`:''}</div>`).join('');
+$('#sides').innerHTML=S.map((s,i)=>s.k?`<div class="side" data-i="${i}"><span class="k">${s.k}</span><div class="n">${s.n}</div><hr><div class="p">from <b>${s.pr}</b></div></div>`:`<div class="side" data-i="${i}"></div>`).join('');
+$('#dots').innerHTML=S.map(()=>'<i></i>').join('');
+$('#steps').innerHTML=S.map((s,i)=>`<b>0${i+1} · ${s.lab}</b>`).join('');
+/* floating shapes per step: fall past the dog as you scroll */
+const POS=[[31,.9,40],[36,1.5,24],[66,1.2,32],[69,.7,46],[62,1.7,20],[41,2,18],[58,.6,28]];
+$('#fl').innerHTML=S.map((s,i)=>s.ic?POS.map((p,j)=>`<span data-i="${i}" data-x="${p[0]}" data-v="${p[1]}" style="left:${p[0]}%;--s:${p[2]}px;color:${s.c}"><svg viewBox="0 0 24 24" fill="currentColor">${IC[s.ic]}</svg></span>`).join(''):'').join('');
+const fls=$$('#fl span');
+let cur=-1,finLook=3,finT=null;
+function showDog(k){$$('#dog img').forEach(im=>im.classList.toggle('on',+im.dataset.i===k))}
+function setFin(k){finLook=k;showDog(k);$$('#thumbs button').forEach(b=>b.classList.toggle('on',+b.dataset.k===k))}
+function step(i){if(i===cur)return;cur=i;const s=S[i];stage.style.setProperty('--bg',s.bg);stage.style.setProperty('--fg',s.fg);s.tq?stage.setAttribute('data-turq',''):stage.removeAttribute('data-turq');
+  $$('.tx').forEach(e=>e.classList.toggle('on',+e.dataset.i===i));$$('.side').forEach(e=>e.classList.toggle('on',+e.dataset.i===i));
+  $$('#dots i').forEach((e,k)=>e.classList.toggle('on',k===i));$$('#steps b').forEach((e,k)=>e.classList.toggle('on',k===i));
+  clearInterval(finT);
+  if(s.fin){setFin(finLook);finT=setInterval(()=>setFin(finLook%5+1),1600)}else showDog(s.img)}
+document.addEventListener('click',e=>{const b=e.target.closest('#thumbs button');if(b){clearInterval(finT);setFin(+b.dataset.k)}const d=e.target.closest('#dots i');if(d){const k=$$('#dots i').indexOf(d);scrollTo({top:seq.offsetTop+(seq.offsetHeight-innerHeight)*k/(S.length-1),behavior:'smooth'})}});
+function onScroll(){const r=seq.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))*(S.length-1);
+  step(Math.round(p));const H=innerHeight;
+  fls.forEach(f=>{const d=p-(+f.dataset.i),v=+f.dataset.v;f.style.opacity=Math.max(0,1-Math.abs(d)*1.6);f.style.transform=`translateY(${(d+.5)*H*v*.9+H*.1}px) rotate(${d*120*v}deg)`})}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+const CB=['#13294B','#44E5E7','#D81E5B','#7CC8EE','#13294B'];
+$('#cards').innerHTML=[1,2,3,4,5].map((k,j)=>`<a class="card${j===1||j===3?' lt':''}" style="background:${CB[j]}" href="${SHOP}" target="_blank" rel="noopener"><span class="n">${S[k].n}</span><span class="p">from ${S[k].pr}</span><img src="${IMG+k}.webp" alt="${S[k].n}" loading="lazy"></a>`).join('');
+}
+</script>
+</body>
+</html>
